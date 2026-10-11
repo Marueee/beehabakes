@@ -2,7 +2,9 @@
 """Validate HTML tag balance."""
 import re, sys
 
-with open('/home/jaksf/Projects/beehabakes/index.html') as f:
+from pathlib import Path
+html_path = Path(__file__).resolve().parent / 'index.html'
+with open(html_path, encoding='utf-8') as f:
     html = f.read()
 
 stack = []
@@ -33,7 +35,7 @@ print('Has </head>:', '</head>' in html)
 print('Has <body>:', '<body' in html)
 print('Has </body>:', '</body>' in html)
 print()
-for sec in ['home', 'products', 'about', 'how-to-order', 'gallery', 'contact']:
+for sec in ['home', 'menu', 'why', 'safety', 'testimonials', 'collaboration', 'how-to-order', 'contact']:
     anchor = 'href="#' + sec + '"'
     ident = 'id="' + sec + '"'
-    print('#' + sec + ':', anchor in html or ident in html)
+    print('#' + sec + ':', 'anchor=' + str(anchor in html), 'id=' + str(ident in html))

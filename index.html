@@ -8,7 +8,7 @@
     </title>
     <meta
       name="description"
-      content="BeehaBakes is a home-based dessert brand in Kapar, Selangor. Order our famous Brownie Bites — Box (36 or 72 pieces) or Balang (jar). Pre-order 2-3 days. Delivery/pickup Kapar & Klang."
+      content="BeehaBakes is a home-based dessert brand in Kapar, Selangor. Order our signature Brownie Bites (Box &amp; Balang) and Kek Batik Klasik Crunchy. Pre-order 2-3 days. Delivery/pickup Kapar &amp; Klang."
     />
     <link rel="icon" href="/images/logo.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -415,7 +415,7 @@
         line-height: 1.7;
       }
 
-      /* BROWNIE BITES — main menu */
+      /* BROWNIE BITES & CLASSIC BAKES MENU (HORIZONTAL STORY STRIPS) */
       .order-label {
         display: inline-flex;
         align-items: center;
@@ -434,102 +434,135 @@
       }
       .menu-title {
         font-family: "Playfair Display", serif;
-        font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
         color: var(--purple);
         text-align: center;
         margin-bottom: 8px;
       }
-      .menu-flex {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-        margin-top: 40px;
-        align-items: center;
+      .menu-strips {
+        display: flex;
+        flex-direction: column;
+        gap: 36px;
+        margin-top: 48px;
+        max-width: 1040px;
+        margin-left: auto;
+        margin-right: auto;
       }
-      .option-card {
+      .strip-card {
         background: var(--white);
-        border-radius: 20px;
+        border: 1px solid var(--border);
+        border-radius: 24px;
         overflow: hidden;
-        border: 1px solid rgba(49, 15, 143, 0.08);
-        box-shadow: var(--shadow);
-        transition: all 0.3s;
-        cursor: pointer;
+        display: grid;
+        grid-template-columns: 460px 1fr;
+        box-shadow: 0 12px 36px rgba(49, 15, 143, 0.08);
+        transition: all 0.3s ease;
+        position: relative;
       }
-      .option-card:hover {
-        box-shadow: var(--shadow-lg);
+      .strip-card:hover {
         transform: translateY(-4px);
+        box-shadow: 0 20px 48px rgba(49, 15, 143, 0.14);
+        border-color: rgba(49, 15, 143, 0.2);
       }
-      .option-head {
-        display: inline-block;
-        background: var(--purple);
-        color: #fff;
-        padding: 8px 16px;
-        border-radius: 50px;
-        font-size: 13px;
-        font-weight: 600;
+      .strip-card.reverse {
+        grid-template-columns: 1fr 460px;
+      }
+      .strip-img {
+        position: relative;
+        overflow: hidden;
+        min-height: 320px;
+        background: #f0ebe4;
+      }
+      .strip-img img {
+        width: 100%;
+        height: 100%;
+        min-height: 320px;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+      .strip-card:hover .strip-img img {
+        transform: scale(1.05);
+      }
+      .strip-img-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, transparent 40%, rgba(0,0,0,0.35) 100%);
+        pointer-events: none;
+      }
+      .strip-img-badge {
         position: absolute;
         top: 18px;
         left: 18px;
-        z-index: 2;
-      }
-      .option-img {
-        aspect-ratio: 4/3;
-        overflow: hidden;
-        position: relative;
-      }
-      .option-img img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .option-body {
-        padding: 26px 24px;
-      }
-      .option-price {
-        font-family: "Playfair Display", serif;
-        font-size: 2rem;
+        background: rgba(49, 15, 143, 0.92);
+        backdrop-filter: blur(8px);
+        color: #fff;
+        font-size: 12px;
         font-weight: 700;
-        color: var(--purple);
+        padding: 7px 16px;
+        border-radius: 999px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
       }
-      .option-note {
+      .strip-card.reverse .strip-img-badge {
+        left: auto;
+        right: 18px;
+      }
+      .strip-body {
+        padding: 36px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .strip-category {
+        display: inline-block;
+        align-self: flex-start;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(49, 15, 143, 0.08);
+        color: var(--purple);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+      .strip-body h3 {
+        font-size: 26px;
+        color: var(--chocolate);
+        margin-bottom: 8px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+      }
+      .strip-body p {
         color: var(--text-dim);
-        font-size: 14px;
-        margin-top: 2px;
+        font-size: 15px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+      .strip-features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .strip-pill {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: rgba(49, 15, 143, 0.06);
+        color: var(--purple);
       }
       .price-row {
         display: flex;
         align-items: baseline;
         gap: 12px;
-        margin-top: 14px;
-        padding-top: 14px;
-        border-top: 2px dotted rgba(49, 15, 143, 0.25);
-      }
-      .price-row + .price-row {
-        border-top: 2px dotted rgba(49, 15, 143, 0.25);
-      }
-      .card-order {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-top: 18px;
-        background: var(--purple);
-        color: #fff;
-        padding: 12px 24px;
-        border-radius: 50px;
-        font-size: 14px;
-        font-weight: 600;
-        transition: all 0.2s;
-        cursor: pointer;
-        border: none;
-      }
-      .card-order:hover {
-        background: var(--purple-dark);
-        transform: translateY(-2px);
-        box-shadow: var(--shadow);
-      }
-      .card-order i {
-        width: 16px;
-        height: 16px;
+        padding: 10px 0;
+        border-bottom: 1px dashed var(--border);
       }
       .price-row .pieces {
         font-size: 15px;
@@ -539,9 +572,34 @@
       .price-row .rm {
         margin-left: auto;
         font-family: "Playfair Display", serif;
-        font-size: 1.3rem;
+        font-size: 1.35rem;
         font-weight: 700;
         color: var(--purple);
+      }
+      .card-order {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+        background: var(--purple);
+        color: #fff;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.2s;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .card-order:hover {
+        background: var(--purple-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+      }
+      .card-order i {
+        width: 16px;
+        height: 16px;
       }
 
       /* WHY */
@@ -709,10 +767,17 @@
       .gallery {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 4px;
+        gap: 12px;
         margin-top: 40px;
         border-radius: var(--radius);
         overflow: hidden;
+      }
+      .gallery-3 {
+        grid-template-columns: repeat(3, minmax(0, 320px));
+        justify-content: center;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
       }
       .gallery-item {
         aspect-ratio: 1;
@@ -1098,11 +1163,22 @@
           left: auto;
           right: 10px;
         }
-        .menu-flex {
+        .strip-card,
+        .strip-card.reverse {
           grid-template-columns: 1fr;
-          max-width: 560px;
-          margin-left: auto;
-          margin-right: auto;
+        }
+        .strip-card.reverse .strip-img {
+          order: -1;
+        }
+        .strip-card.reverse .strip-img-badge {
+          left: 18px;
+          right: auto;
+        }
+        .strip-img {
+          min-height: 280px;
+        }
+        .strip-body {
+          padding: 28px 24px;
         }
         .steps {
           grid-template-columns: repeat(2, 1fr);
@@ -1129,7 +1205,8 @@
         .nav-mobile-toggle {
           display: block;
         }
-        .gallery {
+        .gallery,
+        .gallery-3 {
           grid-template-columns: repeat(2, 1fr);
         }
         .float-cta {
@@ -1152,7 +1229,8 @@
         .why-grid {
           grid-template-columns: 1fr;
         }
-        .gallery {
+        .gallery,
+        .gallery-3 {
           grid-template-columns: repeat(2, 1fr);
         }
         .hero-img-wrap {
@@ -1272,41 +1350,41 @@
     <!-- MENU: BROWNIE BITES -->
     <section class="section" id="menu" aria-labelledby="menu-title">
       <div class="container">
-        <span class="section-label">Our Signature</span>
-        <h2 id="menu-title" class="menu-title">Brownie Bites</h2>
+        <span class="section-label">Our Menu</span>
+        <h2 id="menu-title" class="menu-title">Brownie Bites &amp; Classic Bakes</h2>
         <p class="section-sub">
-          Freshly baked brownie bites, made to order. Choose your format — Box
-          or Balang (jar).
+          Freshly baked brownie bites and handcrafted treats, made to order.
         </p>
 
-        <div class="menu-flex reveal">
-          <!-- BOX -->
-          <article class="option-card" aria-labelledby="box-title">
-            <div class="option-img">
-              <span class="option-head" id="box-title">Box</span>
+        <div class="menu-strips reveal">
+          <!-- 1. BOX -->
+          <article class="strip-card" aria-labelledby="box-title">
+            <div class="strip-img">
+              <span class="strip-img-badge"><i data-lucide="star" style="width:13px;height:13px;"></i> Best Seller</span>
+              <div class="strip-img-overlay"></div>
               <img
                 src="/images/box.jpg"
                 alt="Brownie bites in a white box"
                 loading="lazy"
-                onerror="
-                  this.onerror = null;
-                  this.src =
-                    'https://picsum.photos/seed/browniebitesbox/600/450';
-                "
+                onerror="this.onerror=null;this.src='https://picsum.photos/seed/browniebitesbox/600/450';"
               />
             </div>
-            <div class="option-body">
-              <span class="option-price">From RM20</span>
-              <p class="option-note">
-                A box of our signature brownie bites — perfect for sharing.
-              </p>
-              <div class="price-row">
-                <span class="pieces">36 pieces</span
-                ><span class="rm">RM20</span>
+            <div class="strip-body">
+              <span class="strip-category">Signature Sharing</span>
+              <h3 id="box-title">Brownie Bites Box</h3>
+              <p>Our famous fudgy bite-sized brownies with shiny crackly tops and deeply rich chocolate notes. Perfect for sharing at events or family gatherings.</p>
+              <div class="strip-features">
+                <span class="strip-pill">Fresh Baked Daily</span>
+                <span class="strip-pill">Gift Packaging</span>
+                <span class="strip-pill">Kapar &amp; Klang</span>
               </div>
               <div class="price-row">
-                <span class="pieces">72 pieces</span
-                ><span class="rm">RM40</span>
+                <span class="pieces">Standard Box (36 pcs)</span>
+                <span class="rm">RM20</span>
+              </div>
+              <div class="price-row">
+                <span class="pieces">Party Box (72 pcs)</span>
+                <span class="rm">RM40</span>
               </div>
               <a
                 href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20order%20a%20Box%20of%20Brownie%20Bites.%20Please%20confirm%20price%20and%20pickup%2Fdelivery."
@@ -1319,28 +1397,20 @@
             </div>
           </article>
 
-          <!-- BALANG -->
-          <article class="option-card" aria-labelledby="balang-title">
-            <div class="option-img">
-              <span class="option-head" id="balang-title">Balang</span>
-              <img
-                src="/images/balang.jpg"
-                alt="Brownie bites in a balang jar"
-                loading="lazy"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'https://picsum.photos/seed/balang/600/450';
-                "
-              />
-            </div>
-            <div class="option-body">
-              <span class="option-price">RM18</span>
-              <p class="option-note">
-                Our brownie bites in a jar — great for gifting and keeping.
-              </p>
+          <!-- 2. BALANG -->
+          <article class="strip-card reverse" aria-labelledby="balang-title">
+            <div class="strip-body">
+              <span class="strip-category">Everyday Snack</span>
+              <h3 id="balang-title">Brownie Bites Balang</h3>
+              <p>Sealed in an airtight reusable tub. Keeps crisp edge texture and moist brownie crumb for snacking anytime throughout the week.</p>
+              <div class="strip-features">
+                <span class="strip-pill">Airtight Tub</span>
+                <span class="strip-pill">Grab &amp; Go</span>
+                <span class="strip-pill">33 Pieces</span>
+              </div>
               <div class="price-row">
-                <span class="pieces">33 pieces</span
-                ><span class="rm">RM18</span>
+                <span class="pieces">Single Tub (33 pcs)</span>
+                <span class="rm">RM18</span>
               </div>
               <a
                 href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20order%20a%20Balang%20of%20Brownie%20Bites.%20Please%20confirm%20availability%20and%20pickup%2Fdelivery."
@@ -1349,6 +1419,52 @@
                 class="card-order"
                 aria-label="Order a balang of brownie bites"
                 ><i data-lucide="shopping-bag"></i>Order Balang</a
+              >
+            </div>
+            <div class="strip-img">
+              <span class="strip-img-badge">Snack Jar</span>
+              <div class="strip-img-overlay"></div>
+              <img
+                src="/images/balang.jpg"
+                alt="Brownie bites in a balang jar"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://picsum.photos/seed/balang/600/450';"
+              />
+            </div>
+          </article>
+
+          <!-- 3. KEK BATIK KLASIK CRUNCHY -->
+          <article class="strip-card" aria-labelledby="kek-title">
+            <div class="strip-img">
+              <span class="strip-img-badge">Heritage Classic</span>
+              <div class="strip-img-overlay"></div>
+              <img
+                src="/images/kek-batik.jpg"
+                alt="Kek Batik Klasik Crunchy dessert"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='https://picsum.photos/seed/kekbatik/600/450';"
+              />
+            </div>
+            <div class="strip-body">
+              <span class="strip-category">Artisan Slab</span>
+              <h3 id="kek-title">Kek Batik Klasik Crunchy</h3>
+              <p>Traditional full 7-inch chocolate indulgence with layered crunchy biscuits and velvety smooth chocolate ganache. Handcrafted to order.</p>
+              <div class="strip-features">
+                <span class="strip-pill">7-Inch Slab</span>
+                <span class="strip-pill">Extra Crunchy</span>
+                <span class="strip-pill">Pure Cocoa</span>
+              </div>
+              <div class="price-row">
+                <span class="pieces">7 Inch Whole Slab</span>
+                <span class="rm">RM40</span>
+              </div>
+              <a
+                href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20order%20a%20Kek%20Batik%20Klasik%20Crunchy.%20Please%20confirm%20availability%20and%20pickup%2Fdelivery."
+                target="_blank"
+                rel="noopener"
+                class="card-order"
+                aria-label="Order Kek Batik Klasik Crunchy"
+                ><i data-lucide="shopping-bag"></i>Order Kek Batik Klasik</a
               >
             </div>
           </article>
@@ -1398,12 +1514,12 @@
           </div>
         </div>
 
-        <div class="trust-bar reveal">
+        <div class="trust-bar reveal" id="safety">
           <div class="trust-bar-text">
             <span class="section-label">Food Safety &amp; Hygiene</span>
             <h3 class="trust-bar-title">Prepared with Care and Attention</h3>
             <p class="trust-bar-desc">
-              Your brownie bites are made with care, attention to hygiene, and
+              Your treats are made with care, attention to hygiene, and
               typhoid vaccination for the food handler — every batch, every bite.
             </p>
           </div>
@@ -1442,19 +1558,103 @@
       </div>
     </div>
   </section>
-    <section class="section section-alt" id="how-to-order">
+  <!-- COLLABORATION & EVENTS -->
+  <section class="section section-alt" id="collaboration">
+    <div class="container">
+      <span class="section-label">Collaboration &amp; Events</span>
+      <h2 class="section-title">Events &amp; Collaborations</h2>
+      <p class="section-sub">
+        From corporate partnerships like BYD to community pop-ups and custom wedding door gifts — freshly baked brownies and artisan treats for every occasion.
+      </p>
+
+      <!-- BYD BLOOM FOR HER -->
+      <div style="margin-top: 32px; text-align: center;">
+        <span class="section-label" style="display: inline-block;">Corporate Collaboration</span>
+        <h3 style="margin: 8px 0 8px; color: var(--text); text-align: center;">BYD Bloom For Her</h3>
+        <p class="section-sub" style="max-width: 720px; margin-bottom: 24px;">
+          BeehaBakes x BYD Beyond Auto — providing free brownies &amp; blondies
+          at BYD Tebrau, Johor Bahru for the Bloom For Her event.
+        </p>
+        <div class="gallery">
+          <div class="gallery-item">
+            <img src="/images/byd-3.jpg" alt="BYD Bloom for Her x BeehaBakes collaboration" loading="lazy">
+          </div>
+          <div class="gallery-item">
+            <img src="/images/byd-4.jpg" alt="Brownies and blondies fresh from the oven" loading="lazy">
+          </div>
+          <div class="gallery-item">
+            <img src="/images/byd-1.jpg" alt="BeehaBakes brownies in balang jar" loading="lazy">
+          </div>
+          <div class="gallery-item">
+            <img src="/images/byd-5.jpg" alt="BYD Bloom for life promotional packaging" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- CAR BOOT SALE EVENT -->
+      <div style="margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--border); text-align: center;">
+        <span class="section-label" style="display: inline-block;">Community Pop-Up</span>
+        <h3 style="margin: 8px 0 8px; color: var(--text); text-align: center;">Car Boot Sale</h3>
+        <p class="section-sub" style="max-width: 720px; margin-bottom: 24px;">
+          BeehaBakes joined the local car boot sale — connecting with families
+          and sharing our brownie bites with the community.
+        </p>
+        <div class="gallery gallery-3" style="margin-top: 0;">
+          <div class="gallery-item">
+            <img src="/images/car-boot-sale.jpg" alt="BeehaBakes at Car Boot Sale" loading="lazy">
+          </div>
+          <div class="gallery-item">
+            <img src="/images/car-boot-sale-2.jpg" alt="BeehaBakes products and live baking setup at Car Boot Sale" loading="lazy">
+          </div>
+          <div class="gallery-item">
+            <img src="/images/car-boot-sale-4.jpg" alt="BeehaBakes community interaction at Car Boot Sale" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- WEDDING & EVENT DOOR GIFTS -->
+      <div style="margin-top: 56px; padding-top: 36px; border-top: 1px solid var(--border); text-align: center;">
+        <span class="section-label" style="display: inline-block;">Wedding &amp; Celebrations</span>
+        <h3 style="margin: 8px 0 8px; color: var(--text); text-align: center;">Wedding &amp; Event Door Gifts</h3>
+        <p class="section-sub" style="max-width: 720px; margin-bottom: 24px;">
+          Handcrafted brownie door gifts and bulk event orders — freshly packed in individual favor packs and delivered safely for your big day.
+        </p>
+        <div class="gallery gallery-3" style="margin-top: 0;">
+          <div class="gallery-item">
+            <img src="/images/wedding-1.jpg" alt="BeehaBakes brownie bites wedding door gift pack" loading="lazy">
+          </div>
+          <div class="gallery-item">
+            <img src="/images/wedding-2.jpg" alt="Bulk wedding door gift packs ready for event" loading="lazy">
+          </div>
+          <div class="gallery-item">
+            <img src="/images/wedding-3.jpg" alt="BeehaBakes bulk wedding order packed for delivery" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- UNIFIED CTA -->
+      <div style="margin-top: 48px; text-align: center;">
+        <a href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20inquire%20about%20event%20catering%20and%20collaborations." target="_blank" rel="noopener" class="btn-primary" style="padding:15px 36px; font-size:16px; font-weight:600;">
+          <i data-lucide="calendar"></i>Inquire for Events &amp; Collaborations
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER -->
+  <section class="section section-alt" id="how-to-order">
       <div class="container">
         <span class="section-label">How to Order</span>
         <h2 class="section-title">Ordering is Easy</h2>
         <p class="section-sub">
-          A simple 4-step process — from choosing your bites to arranging pickup
+          A simple 4-step process — from choosing your treats to arranging pickup
           or delivery.
         </p>
         <div class="steps">
           <div class="step">
             <div class="step-num">1</div>
-            <h3>Choose Your Bites</h3>
-            <p>Box (36/72 pcs) or Balang (33 pcs).</p>
+            <h3>Choose Your Treats</h3>
+            <p>Box, Balang, or Kek Batik (7").</p>
           </div>
           <div class="step">
             <div class="step-num">2</div>
@@ -1473,55 +1673,9 @@
           </div>
         </div>
       </div>
-    </section>
+  </section>
 
-    <!-- GALLERY -->
-    <section class="section" id="gallery">
-      <div class="container">
-        <span class="section-label">Collaboration &amp; Events</span>
-        <h2 class="section-title">BYD Bloom For Her</h2>
-        <p class="section-sub">
-          BeehaBakes x BYD Beyond Auto — providing free brownies &amp; blondies
-          at BYD Tebrau, Johor Bahru for the Bloom For Her event.
-        </p>
-        <div class="gallery">
-          <div class="gallery-item">
-            <img
-              src="/images/byd-3.jpg"
-              alt="BYD Bloom for Her x BeehaBakes collaboration"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="/images/byd-4.jpg"
-              alt="Brownies and blondies fresh from the oven"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="/images/byd-1.jpg"
-              alt="BeehaBakes brownies in balang jar"
-              loading="lazy"
-            />
-          </div>
-          <div class="gallery-item">
-            <img
-              src="/images/byd-5.jpg"
-              alt="BYD Bloom for life promotional packaging"
-              loading="lazy"
-            />
-          </div>
-          <!-- <div class="gallery-item"><img src="/images/byd-2.jpg" alt="Brownie bites" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bb-5/400/400'"></div>
-        <div class="gallery-item"><img src="/images/gallery-6.jpg" alt="Brownie bites jar" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bb-6/400/400'"></div> -->
-          <!-- <div class="gallery-item"><img src="/images/gallery-7.jpg" alt="Assorted brownie bites" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bb-7/400/400'"></div>
-        <div class="gallery-item"><img src="/images/gallery-8.jpg" alt="BeehaBakes sweet treats" loading="lazy" onerror="this.onerror=null;this.src='https://picsum.photos/seed/bb-8/400/400'"></div> -->
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
+  <!-- CONTACT -->
     <section class="location-section" id="contact">
       <div class="container">
         <span class="section-label">Find Us</span>
@@ -1580,11 +1734,11 @@
         <span class="section-label">Ready to Order?</span>
         <h2>Something Sweet Awaits You.</h2>
         <p>
-          Pre-order your Brownie Bites today — baked fresh 2–3 days before
+          Pre-order your Brownie Bites &amp; classic treats today — baked fresh 2–3 days before
           pickup or delivery.
         </p>
         <a
-          href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20order%20Brownie%20Bites."
+          href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20order."
           target="_blank"
           rel="noopener"
           class="btn-primary"
@@ -1609,23 +1763,24 @@
                 target="_blank"
                 rel="noopener"
                 aria-label="Instagram"
-                ><img src="/images/ig.svg" alt="Instagram" width="20" height="20">
-              ></a>
+                ><img src="/images/ig.svg" alt="Instagram" width="20" height="20"
+              /></a>
               <a
                 href="https://wa.me/60197176736"
                 target="_blank"
                 rel="noopener"
                 aria-label="WhatsApp"
-                ><img src="/images/whatsapp.svg" alt="WhatsApp" width="20" height="20">
-              ></a>
+                ><img src="/images/whatsapp.svg" alt="WhatsApp" width="20" height="20"
+              /></a>
             </div>
           </div>
           <div class="footer-col">
             <h4>Menu</h4>
-            <a href="#menu">Brownie Bites</a>
+            <a href="#menu">Our Menu</a>
             <a href="#safety">Food Safety</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#collaboration">Events &amp; Highlights</a>
             <a href="#how-to-order">How to Order</a>
-            <a href="#gallery">Gallery</a>
           </div>
           <div class="footer-col">
             <h4>Contact</h4>
@@ -1673,11 +1828,10 @@
     <!-- MOBILE FLOATING CTA -->
     <div class="float-cta">
       <a
-        href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20order%20Brownie%20Bites."
+        href="https://wa.me/60197176736?text=Hi%20BeehaBakes!%20I%20would%20like%20to%20order."
         target="_blank"
         rel="noopener"
-        ><img src="/images/whatsapp.svg" alt="WhatsApp" width="18" height="18">
-        >Order Now</a
+        ><img src="/images/whatsapp.svg" alt="WhatsApp" width="18" height="18" /> Order Now</a
       >
     </div>
 

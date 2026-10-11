@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeehaBakes — Clean Commercial Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #FFFFFF;
+      --surface-subtle: #F9FAFB;
+      --surface-accent: #FEF3C7;
+      --text-main: #111827;
+      --text-muted: #4B5563;
+      --brand-purple: #4C1D95;
+      --brand-yellow: #D97706;
+      --border-light: #E5E7EB;
+      --radius-card: 16px;
+      --radius-btn: 12px;
+      --font-display: "Outfit", sans-serif;
+      --font-body: "Plus Jakarta Sans", sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+
+    .container {
+      width: min(92%, 1200px);
+      margin-inline: auto;
+    }
+
+    /* Clean Sticky Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .logo-img { height: 40px; width: auto; }
+    .logo-text {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      color: var(--brand-purple);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--brand-purple); }
+
+    .btn-action {
+      background: var(--brand-purple);
+      color: #FFF;
+      padding: 0.65rem 1.4rem;
+      border-radius: var(--radius-btn);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.15s;
+    }
+    .btn-action:hover { background: #3B0764; }
+
+    /* High-Conversion Hero Grid */
+    .hero-commercial {
+      padding-block: clamp(2.5rem, 6vh, 5rem);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
+    }
+    .badge-trust {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-accent);
+      color: var(--brand-yellow);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+    .hero-p {
+      color: var(--text-muted);
+      font-size: clamp(1rem, 1.2vw, 1.15rem);
+      margin-bottom: 2rem;
+    }
+    .hero-features {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .hero-features span { display: flex; align-items: center; gap: 0.35rem; }
+
+    .hero-image-box {
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Clear Product / Commercial Cards */
+    .section-catalog {
+      background: var(--surface-subtle);
+      padding-block: clamp(3rem, 7vh, 6rem);
+      border-y: 1px solid var(--border-light);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+    }
+    
+    .grid-commercial {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .card-commercial {
+      background: #FFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    }
+    .card-img {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+    }
+    .card-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.75rem;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .card-badge {
+      background: var(--surface-accent);
+      color: var(--brand-yellow);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .card-price-tag {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand-purple);
+      margin-block: 1rem;
+    }
+    .card-btn {
+      margin-top: auto;
+      background: var(--surface-subtle);
+      color: var(--brand-purple);
+      border: 1px solid var(--border-light);
+      text-align: center;
+      padding: 0.65rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .card-btn:hover {
+      background: var(--brand-purple);
+      color: #FFF;
+    }
+
+    @media (max-width: 900px) {
+      .hero-commercial { grid-template-columns: 1fr; }
+      .grid-commercial { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 600px) {
+      .grid-commercial { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="logo-group">
+        <img src="/images/logo.svg" alt="BeehaBakes" class="logo-img" />
+        <span class="logo-text">BeehaBakes</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#products">Menu &amp; Pricing</a></li>
+        <li><a href="#delivery">Kapar / Klang Delivery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+      <a href="https://wa.me/" class="btn-action">Order via WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="container hero-commercial">
+      <div>
+        <span class="badge-trust">⭐ 4.9 Star Rated Home Bakery</span>
+        <h1 class="hero-h1">Freshly Baked Fudgy Brownie Bites in Kapar</h1>
+        <p class="hero-p">Handmade daily with premium cocoa and 100% butter. Pre-order now for pickup or direct door-to-door delivery in Kapar &amp; Klang.</p>
+        <div class="hero-features">
+          <span>✔️ Fresh Daily</span>
+          <span>✔️ Premium Chocolate</span>
+          <span>✔️ 2-3 Day Pre-Order</span>
+        </div>
+        <a href="https://wa.me/" class="btn-action" style="padding: 0.85rem 2rem; font-size: 1.05rem;">Order Your Box Now</a>
+      </div>
+      <div class="hero-image-box">
+        <img src="/images/box-open.jpg" alt="BeehaBakes Brownies" />
+      </div>
+    </section>
+
+    <section class="section-catalog" id="products">
+      <div class="container">
+        <h2 class="section-title">Select Your Order</h2>
+        <p class="section-subtitle">Pre-order window: 2 to 3 days in advance.</p>
+
+        <div class="grid-commercial">
+          <div class="card-commercial">
+            <img src="/images/box-open.jpg" class="card-img" alt="Box 36 Pcs" />
+            <div class="card-body">
+              <div class="card-header">
+                <h3 class="card-title">Brownie Box (36 Pcs)</h3>
+                <span class="card-badge">Bestseller</span>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Perfect for small family gatherings or gifting. Includes chocolate dip.</p>
+              <div class="card-price-tag">RM 35.00</div>
+              <a href="https://wa.me/" class="card-btn">Order Box (36 Pcs)</a>
+            </div>
+          </div>
+
+          <div class="card-commercial">
+            <img src="/images/box-open-2.jpg" class="card-img" alt="Box 72 Pcs" />
+            <div class="card-body">
+              <div class="card-header">
+                <h3 class="card-title">Party Pack (72 Pcs)</h3>
+                <span class="card-badge">Best Value</span>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Double size for celebrations, office treats &amp; events. 2 dips included.</p>
+              <div class="card-price-tag">RM 65.00</div>
+              <a href="https://wa.me/" class="card-btn">Order Pack (72 Pcs)</a>
+            </div>
+          </div>
+
+          <div class="card-commercial">
+            <img src="/images/balang.jpg" class="card-img" alt="Jar Balang" />
+            <div class="card-body">
+              <div class="card-header">
+                <h3 class="card-title">Brownie Balang Jar</h3>
+              </div>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Sealed crunchy brownie bite jar. Easy snacking &amp; long shelf life.</p>
+              <div class="card-price-tag">RM 25.00</div>
+              <a href="https://wa.me/" class="card-btn">Order Balang Jar</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

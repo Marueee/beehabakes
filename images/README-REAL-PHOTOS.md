@@ -18,6 +18,7 @@ Current menu = Brownie Bites only (Box + Balang):
 | hero.jpg              | Hero shot (a box/jar of brownie bites)     |
 | box.jpg               | Brownie Bites in the white Box             |
 | balang.jpg            | Brownie Bites in the Balang (jar)          |
+| kek-batik.jpg         | Kek Batik Klasik Crunchy (7 inch)          |
 | gallery-1.jpg …       | Extra brownie shots for the gallery        |
 | gallery-8.jpg         | (you can leave some out if you don't have 8)|
 

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeehaBakes — Modern Interactive Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0D0A12;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text: #F3F4F6;
+      --muted: #9CA3AF;
+      --accent-purple: #8B5CF6;
+      --accent-yellow: #F59E0B;
+      --font-display: "Space Grotesk", sans-serif;
+      --font-body: "Inter", sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+    img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+    
+    .container {
+      width: min(92%, 1280px);
+      margin-inline: auto;
+    }
+
+    /* Floating Navigation Pill */
+    header {
+      position: fixed;
+      top: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(90%, 800px);
+      z-index: 100;
+    }
+    .nav-pill {
+      background: rgba(20, 16, 28, 0.75);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, #FFF, var(--accent-purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+    .nav-menu a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-menu a:hover { color: var(--text); }
+    
+    .btn-pill {
+      background: var(--accent-purple);
+      color: #FFF;
+      padding: 0.5rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-pill:hover {
+      background: #7C3AED;
+      transform: scale(1.05);
+    }
+
+    /* Hero Section with Interactive Card Stack Effect */
+    .hero {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      padding-top: 6rem;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 999px;
+      color: var(--accent-purple);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      line-height: 1.05;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      margin-bottom: 2rem;
+    }
+
+    /* Interactive Showcase Stack */
+    .showcase-stack {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      max-width: 500px;
+      margin-inline: auto;
+    }
+    .showcase-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s;
+    }
+    .showcase-card:nth-child(1) {
+      transform: rotate(-4deg) translateY(0);
+      z-index: 3;
+    }
+    .showcase-card:nth-child(2) {
+      transform: rotate(3deg) translateY(12px) scale(0.96);
+      opacity: 0.7;
+      z-index: 2;
+    }
+    .showcase-card:nth-child(3) {
+      transform: rotate(-1deg) translateY(24px) scale(0.92);
+      opacity: 0.4;
+      z-index: 1;
+    }
+    .showcase-stack:hover .showcase-card:nth-child(1) { transform: rotate(-8deg) translateX(-20px); }
+    .showcase-stack:hover .showcase-card:nth-child(2) { transform: rotate(6deg) translateX(20px); opacity: 1; }
+
+    /* Interactive Product Grid */
+    .section-products {
+      padding-block: clamp(4rem, 8vh, 8rem);
+    }
+    .product-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .p-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 1.25rem;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .p-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-purple);
+    }
+    .p-card-img {
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+    }
+    .p-card-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .p-card-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+    }
+    .p-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-yellow);
+    }
+
+    @media (max-width: 868px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-badge { margin-inline: auto; }
+      .nav-menu { display: none; }
+      .showcase-stack { max-width: 360px; margin-top: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-pill">
+      <div class="brand">BeehaBakes⚡</div>
+      <ul class="nav-menu">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://wa.me/" class="btn-pill">Order Now</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">✨ Fresh Batch Baking Daily</div>
+          <h1 class="hero-title">Bite-Sized Indulgence Redefined.</h1>
+          <p class="hero-desc">Crispy top crust, ultra-fudgy center. Premium local home-bakery crafted in Kapar &amp; Klang.</p>
+          <a href="https://wa.me/" class="btn-pill" style="padding: 0.85rem 2rem; font-size: 1rem;">Direct WhatsApp Order</a>
+        </div>
+        <div class="showcase-stack">
+          <div class="showcase-card"><img src="/images/hero.jpg" alt="Hero" /></div>
+          <div class="showcase-card"><img src="/images/box-open.jpg" alt="Box Open" /></div>
+          <div class="showcase-card"><img src="/images/balang.jpg" alt="Balang" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-products" id="menu">
+      <h2 style="font-family: var(--font-display); font-size: 2.2rem;">Dynamic Menu Selection</h2>
+      <div class="product-cards">
+        <div class="p-card">
+          <img src="/images/box-open.jpg" class="p-card-img" alt="Box 36/72" />
+          <h3 class="p-card-title">Brownie Bites Box</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">36 or 72 bite-sized signature brownies with custom dipping sauce.</p>
+          <div class="p-card-flex">
+            <span class="p-price">From RM 35</span>
+            <a href="https://wa.me/" class="btn-pill">Add</a>
+          </div>
+        </div>
+
+        <div class="p-card">
+          <img src="/images/balang.jpg" class="p-card-img" alt="Jar Balang" />
+          <h3 class="p-card-title">Brownie Balang Jar</h3>
+          <p style="color: var(--muted); font-size: 0.9rem;">Portable jar packed with crunchy fudgy bites on the go.</p>
+          <div class="p-card-flex">
+            <span class="p-price">RM 25</span>
+            <a href="https://wa.me/" class="btn-pill">Add</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

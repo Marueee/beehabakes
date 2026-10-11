@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeehaBakes — Premium Editorial Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #FBF9F5;
+      --surface: #F4EFE6;
+      --text: #1C1917;
+      --muted: #78716C;
+      --border: #E7E0D3;
+      --accent: #2B1810;
+      --gold: #C5A059;
+      --font-display: "Cormorant Garamond", serif;
+      --font-body: "Plus Jakarta Sans", sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; object-fit: cover; }
+    
+    /* Responsive Fluid Utilities */
+    .container {
+      width: min(92%, 1320px);
+      margin-inline: auto;
+    }
+    .grid-editorial {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(1rem, 3vw, 2.5rem);
+    }
+
+    /* Header / Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(251, 249, 245, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-block: clamp(1rem, 2vh, 1.5rem);
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* Hero Section */
+    .hero {
+      padding-block: clamp(3rem, 8vh, 7rem);
+    }
+    .hero-title {
+      grid-column: 1 / -1;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 6.5rem);
+      line-height: 0.95;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      margin-bottom: clamp(1.5rem, 3vh, 3rem);
+    }
+    .hero-title em { font-style: italic; font-weight: 400; color: var(--gold); }
+    
+    .hero-img-main {
+      grid-column: 1 / span 8;
+      aspect-ratio: 16 / 10;
+      border-radius: 4px;
+    }
+    .hero-side-card {
+      grid-column: 9 / -1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      background: var(--surface);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+    .hero-side-card p {
+      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+      color: var(--muted);
+      font-weight: 300;
+    }
+
+    /* Editorial Cards / Grid */
+    .catalog {
+      padding-block: clamp(4rem, 10vh, 8rem);
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .catalog-card {
+      grid-column: span 4;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .catalog-card.featured {
+      grid-column: span 8;
+    }
+    .card-img-wrap {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .catalog-card:hover .card-img-wrap img {
+      transform: scale(1.04);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 2vw, 1.8rem);
+      font-weight: 400;
+    }
+    .card-price {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Call to Action */
+    .cta-banner {
+      padding-block: clamp(4rem, 8vh, 7rem);
+      background: var(--accent);
+      color: var(--bg);
+      text-align: center;
+      margin-block: 4rem;
+    }
+    .cta-banner h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .btn-editorial {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .btn-editorial:hover {
+      background: var(--gold);
+      color: var(--accent);
+    }
+
+    /* Content-Driven Breakpoints */
+    @media (max-width: 1024px) {
+      .hero-img-main { grid-column: 1 / -1; }
+      .hero-side-card { grid-column: 1 / -1; margin-top: 1.5rem; }
+      .catalog-card { grid-column: span 6; }
+      .catalog-card.featured { grid-column: 1 / -1; }
+    }
+    @media (max-width: 640px) {
+      .nav-links { display: none; } /* Mobile Menu Toggle trigger in live */
+      .catalog-card { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <div class="brand">BeehaBakes</div>
+      <ul class="nav-links">
+        <li><a href="#artisan">Artisan Collection</a></li>
+        <li><a href="#story">Our Craft</a></li>
+        <li><a href="#order">Order</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero grid-editorial">
+      <h1 class="hero-title">Handcrafted <em>Brownie Bites</em> &amp; Decadent Confections</h1>
+      <img src="/images/hero.jpg" alt="BeehaBakes Brownie Bites" class="hero-img-main" />
+      <div class="hero-side-card">
+        <span class="section-label">Est. Kapar, Selangor</span>
+        <p>Pure Belgian chocolate, real butter, and patient craftsmanship in every single bite. Made fresh daily upon pre-order.</p>
+        <a href="#order" class="btn-editorial" style="margin-top: 2rem; align-self: start;">Explore Menu</a>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <span class="section-label">Selected Offerings</span>
+      <div class="grid-editorial" style="margin-top: 2rem;">
+        <div class="catalog-card featured">
+          <div class="card-img-wrap">
+            <img src="/images/box-open.jpg" alt="Signature Box" />
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Signature Brownie Box (36 / 72 Pcs)</h3>
+            <span class="card-price">From RM 35.00</span>
+          </div>
+        </div>
+
+        <div class="catalog-card">
+          <div class="card-img-wrap">
+            <img src="/images/balang.jpg" alt="Brownie Balang Jar" />
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Brownie Balang Jar</h3>
+            <span class="card-price">RM 25.00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="cta-banner">
+    <div class="container">
+      <h2>Experience the Fudgy Perfection</h2>
+      <a href="https://wa.me/" class="btn-editorial">Reserve via WhatsApp</a>
+    </div>
+  </section>
+</body>
+</html>
